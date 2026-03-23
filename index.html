@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Cuadradas y Factorización - 2° Medio</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX para renderizar fórmulas matemáticas hermosas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .math-text {
+            font-family: 'KaTeX_Math', 'Inter', sans-serif;
+        }
+
+        /* Animaciones para el grid interactivo */
+        .grid-square {
+            transition: all 0.3s ease;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Input status colors */
+        .input-correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .input-incorrect { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-square-root-variable text-3xl"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">Matemáticas 2° Medio</h1>
+                    <p class="text-blue-100 text-sm">Escuelas Arriba - Unidad 1: Números</p>
+                </div>
+            </div>
+            <nav class="flex bg-blue-700 rounded-lg p-1">
+                <button onclick="switchTab('teoria')" id="btn-teoria" class="px-4 py-2 rounded-md font-medium transition-colors bg-white text-blue-600 shadow">
+                    <i class="fa-solid fa-book-open mr-2"></i>Aprender
+                </button>
+                <button onclick="switchTab('practica')" id="btn-practica" class="px-4 py-2 rounded-md font-medium transition-colors text-blue-100 hover:text-white hover:bg-blue-500">
+                    <i class="fa-solid fa-pencil mr-2"></i>Practicar
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-8 w-full">
+
+        <!-- ==================== PESTAÑA APRENDER ==================== -->
+        <div id="tab-teoria" class="tab-content active space-y-8">
+            
+            <!-- Intro -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-flag text-blue-500 mr-2"></i>Objetivos de Aprendizaje</h2>
+                <ul class="list-disc pl-6 space-y-2 text-slate-600">
+                    <li>Comprender el concepto de raíz cuadrada de números naturales y calcularlas.</li>
+                    <li>Estimar raíces inexactas.</li>
+                    <li>Descomponer números en factores primos.</li>
+                </ul>
+            </div>
+
+            <!-- Ficha 1: Raíces Cuadradas -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-indigo-50 px-6 md:px-8 py-4 border-b border-indigo-100">
+                    <h2 class="text-2xl font-bold text-indigo-900">Ficha 1: Raíces Cuadradas</h2>
+                </div>
+                
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Relación con el Área de un Cuadrado</h3>
+                        <p class="text-slate-600 mb-4">
+                            Para calcular el área de un cuadrado de lado \(a\), se multiplica la base por la altura (\(a \cdot a = a^2\)). 
+                            Si lo hacemos al revés: ¿Cuál es el lado de un cuadrado de área \(36\)? Buscamos un número que elevado al cuadrado dé \(36\).
+                        </p>
+                    </div>
+
+                    <!-- Interactive Area -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="flex-1 space-y-4 text-center md:text-left">
+                                <h4 class="font-bold text-indigo-600"><i class="fa-solid fa-hand-pointer mr-2"></i>Experimenta:</h4>
+                                <p class="text-sm text-slate-500">Mueve el deslizador para cambiar el lado del cuadrado y observa cómo se relaciona con el área y su raíz.</p>
+                                
+                                <div class="flex items-center gap-4 py-4 justify-center md:justify-start">
+                                    <span class="font-medium text-slate-700">Lado:</span>
+                                    <input type="range" id="sideSlider" min="1" max="10" value="6" class="w-48 accent-indigo-600">
+                                    <span id="sideValue" class="font-bold text-xl text-indigo-600 w-8">6</span>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg shadow-sm inline-block border border-slate-100 text-left">
+                                    <p class="text-lg mb-2">Área = <span id="areaCalcText">6 × 6 = 36</span> u²</p>
+                                    <p class="text-lg font-bold text-indigo-700 bg-indigo-50 p-2 rounded">
+                                        $$ \sqrt{\span id="rootInside">36</span>} = \span id="rootResult">6</span> $$
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Visual Grid -->
+                            <div class="flex-none bg-white p-2 rounded-xl shadow-inner border border-slate-200">
+                                <div id="squareGrid" class="grid gap-1 p-1 bg-slate-200 rounded-lg mx-auto" style="grid-template-columns: repeat(6, 1fr); width: 200px; height: 200px;">
+                                    <!-- Squares generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="border rounded-xl p-5 border-blue-100 bg-blue-50/50">
+                            <h4 class="font-bold text-blue-800 mb-2">Raíces Exactas</h4>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Son aquellas cuyo valor pertenece a los números naturales, es decir, la cantidad subradical es un <b>cuadrado perfecto</b>.
+                            </p>
+                            <p class="text-center font-medium bg-white p-2 rounded border border-blue-100 shadow-sm">
+                                Ejemplo: \(\sqrt{49} = 7\) porque \(7^2 = 49\)
+                            </p>
+                        </div>
+                        <div class="border rounded-xl p-5 border-amber-100 bg-amber-50/50">
+                            <h4 class="font-bold text-amber-800 mb-2">Raíces Inexactas</h4>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Su valor no es un número natural (es decimal). Se puede estimar acotando entre dos raíces exactas conocidas.
+                            </p>
+                            <p class="text-center font-medium bg-white p-2 rounded border border-amber-100 shadow-sm">
+                                Ejemplo: \(\sqrt{4} < \sqrt{5} < \sqrt{9} \rightarrow 2 < \sqrt{5} < 3\)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ficha 2: Factorización Prima -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-emerald-50 px-6 md:px-8 py-4 border-b border-emerald-100">
+                    <h2 class="text-2xl font-bold text-emerald-900">Ficha 2: Factorización Prima</h2>
+                </div>
+                
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-emerald-700 mb-2"><i class="fa-solid fa-gem mr-2"></i>Números Primos</h3>
+                            <p class="text-sm text-slate-600">Mayor que 1, posee únicamente dos divisores: el 1 y sí mismo.<br>
+                            <span class="text-xs text-slate-500">(Ej: 2, 3, 5, 7, 11, 13, 17, 19, 23...)</span></p>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-700 mb-2"><i class="fa-solid fa-cubes mr-2"></i>Números Compuestos</h3>
+                            <p class="text-sm text-slate-600">Tiene más de dos divisores. Se pueden expresar como multiplicación de factores primos.<br>
+                            <span class="text-xs text-slate-500">(Ej: 4, 6, 8, 9, 10, 12, 14, 15...)</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Factorizer -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mt-4">
+                        <h4 class="font-bold text-emerald-700 mb-4 text-center"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Descomponedor Automático</h4>
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="flex items-center gap-3">
+                                <label for="factorInput" class="font-medium text-slate-700">Ingresa un número:</label>
+                                <input type="number" id="factorInput" value="54" min="2" max="9999" class="w-24 px-3 py-2 border border-slate-300 rounded-md text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
+                                <button onclick="calculateFactorization()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-md font-medium transition-colors">Factorizar</button>
+                            </div>
+                            
+                            <div id="factorResult" class="min-h-[80px] w-full max-w-md bg-white border border-emerald-200 rounded-lg shadow-sm p-4 flex flex-col items-center justify-center text-lg">
+                                <!-- JS Injects result here -->
+                                $$ 54 = 2 \cdot 3^3 $$
+                            </div>
+                            <p class="text-xs text-slate-400">Si hay factores primos repetidos, se expresan como potencias.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== PESTAÑA PRÁCTICA ==================== -->
+        <div id="tab-practica" class="tab-content space-y-8">
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 flex items-start gap-4">
+                <i class="fa-solid fa-circle-info text-blue-500 text-2xl mt-1"></i>
+                <div>
+                    <h2 class="text-xl font-bold text-blue-900 mb-1">Pon a prueba tus conocimientos</h2>
+                    <p class="text-blue-800">Resuelve los ejercicios extraídos de tu guía de estudio. Presiona <b>"Revisar Respuestas"</b> al final para ver tu puntaje.</p>
+                </div>
+            </div>
+
+            <!-- Quiz Form -->
+            <form id="quizForm" onsubmit="event.preventDefault(); checkAnswers();" class="space-y-8">
+                
+                <!-- Práctica 1: Raíces Exactas -->
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">1. Calcula las siguientes raíces cuadradas exactas</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <!-- a -->
+                        <div class="flex items-center gap-2">
+                            <span>a) \(\sqrt{100}\) =</span>
+                            <input type="number" id="q1_a" class="w-16 px-2 py-1 border rounded text-center" data-answer="10">
+                        </div>
+                        <!-- b -->
+                        <div class="flex items-center gap-2">
+                            <span>b) \(\sqrt{25}\) =</span>
+                            <input type="number" id="q1_b" class="w-16 px-2 py-1 border rounded text-center" data-answer="5">
+                        </div>
+                        <!-- c -->
+                        <div class="flex items-center gap-2">
+                            <span>c) \(\sqrt{49}\) =</span>
+                            <input type="number" id="q1_c" class="w-16 px-2 py-1 border rounded text-center" data-answer="7">
+                        </div>
+                        <!-- d -->
+                        <div class="flex items-center gap-2">
+                            <span>d) \(\sqrt{256}\) =</span>
+                            <input type="number" id="q1_d" class="w-16 px-2 py-1 border rounded text-center" data-answer="16">
+                        </div>
+                        <!-- e -->
+                        <div class="flex items-center gap-2">
+                            <span>e) \(\sqrt{64}\) =</span>
+                            <input type="number" id="q1_e" class="w-16 px-2 py-1 border rounded text-center" data-answer="8">
+                        </div>
+                        <!-- f -->
+                        <div class="flex items-center gap-2">
+                            <span>f) \(\sqrt{196}\) =</span>
+                            <input type="number" id="q1_f" class="w-16 px-2 py-1 border rounded text-center" data-answer="14">
+                        </div>
+                        <!-- g -->
+                        <div class="flex items-center gap-2">
+                            <span>g) \(\sqrt{36}\) =</span>
+                            <input type="number" id="q1_g" class="w-16 px-2 py-1 border rounded text-center" data-answer="6">
+                        </div>
+                        <!-- h -->
+                        <div class="flex items-center gap-2">
+                            <span>h) \(\sqrt{144}\) =</span>
+                            <input type="number" id="q1_h" class="w-16 px-2 py-1 border rounded text-center" data-answer="12">
+                        </div>
+                        <!-- i -->
+                        <div class="flex items-center gap-2">
+                            <span>i) \(\sqrt{169}\) =</span>
+                            <input type="number" id="q1_i" class="w-16 px-2 py-1 border rounded text-center" data-answer="13">
+                        </div>
+                        <!-- j -->
+                        <div class="flex items-center gap-2">
+                            <span>j) \(\sqrt{121}\) =</span>
+                            <input type="number" id="q1_j" class="w-16 px-2 py-1 border rounded text-center" data-answer="11">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Práctica 2: Representación -->
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">2. Representa cada número natural como una raíz cuadrada</h3>
+                    <p class="text-sm text-slate-500 mb-4">Escribe solo el número subradical (Ej: Si es 3, escribe 9 porque \(\sqrt{9}=3\)).</p>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <!-- a -->
+                        <div class="flex items-center gap-2">
+                            <span>a) 3 = \(\sqrt{\text{}}\)</span>
+                            <input type="number" id="q2_a" class="w-16 px-2 py-1 border rounded text-center" data-answer="9">
+                        </div>
+                        <!-- b -->
+                        <div class="flex items-center gap-2">
+                            <span>b) 6 = \(\sqrt{\text{}}\)</span>
+                            <input type="number" id="q2_b" class="w-16 px-2 py-1 border rounded text-center" data-answer="36">
+                        </div>
+                        <!-- c -->
+                        <div class="flex items-center gap-2">
+                            <span>c) 11 = \(\sqrt{\text{}}\)</span>
+                            <input type="number" id="q2_c" class="w-16 px-2 py-1 border rounded text-center" data-answer="121">
+                        </div>
+                        <!-- d -->
+                        <div class="flex items-center gap-2">
+                            <span>f) 9 = \(\sqrt{\text{}}\)</span>
+                            <input type="number" id="q2_f" class="w-16 px-2 py-1 border rounded text-center" data-answer="81">
+                        </div>
+                        <!-- e -->
+                        <div class="flex items-center gap-2">
+                            <span>g) 15 = \(\sqrt{\text{}}\)</span>
+                            <input type="number" id="q2_g" class="w-16 px-2 py-1 border rounded text-center" data-answer="225">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Práctica 3: Estimación -->
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">3. ¿Entre qué números naturales consecutivos se encuentra cada raíz?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded">
+                            <span>a) \(\sqrt{7}\) entre</span>
+                            <input type="number" id="q3_a1" class="w-14 px-2 py-1 border rounded text-center" data-answer="2">
+                            <span>y</span>
+                            <input type="number" id="q3_a2" class="w-14 px-2 py-1 border rounded text-center" data-answer="3">
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded">
+                            <span>b) \(\sqrt{10}\) entre</span>
+                            <input type="number" id="q3_b1" class="w-14 px-2 py-1 border rounded text-center" data-answer="3">
+                            <span>y</span>
+                            <input type="number" id="q3_b2" class="w-14 px-2 py-1 border rounded text-center" data-answer="4">
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded">
+                            <span>c) \(\sqrt{27}\) entre</span>
+                            <input type="number" id="q3_c1" class="w-14 px-2 py-1 border rounded text-center" data-answer="5">
+                            <span>y</span>
+                            <input type="number" id="q3_c2" class="w-14 px-2 py-1 border rounded text-center" data-answer="6">
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded">
+                            <span>f) \(\sqrt{50}\) entre</span>
+                            <input type="number" id="q3_f1" class="w-14 px-2 py-1 border rounded text-center" data-answer="7">
+                            <span>y</span>
+                            <input type="number" id="q3_f2" class="w-14 px-2 py-1 border rounded text-center" data-answer="8">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Práctica 4: Primo o Compuesto -->
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">4. Identifica si los siguientes números son primos o compuestos</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">a) 30</span>
+                            <select id="q4_a" class="border rounded p-1 bg-white" data-answer="compuesto">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">b) 15</span>
+                            <select id="q4_b" class="border rounded p-1 bg-white" data-answer="compuesto">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">c) 17</span>
+                            <select id="q4_c" class="border rounded p-1 bg-white" data-answer="primo">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">d) 28</span>
+                            <select id="q4_d" class="border rounded p-1 bg-white" data-answer="compuesto">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">e) 111</span>
+                            <select id="q4_e" class="border rounded p-1 bg-white" data-answer="compuesto">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-2 rounded border">
+                            <span class="font-bold">f) 203</span>
+                            <select id="q4_f" class="border rounded p-1 bg-white" data-answer="compuesto">
+                                <option value="">Selecciona...</option>
+                                <option value="primo">Primo</option>
+                                <option value="compuesto">Compuesto</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Desafío Problema -->
+                <section class="bg-amber-50 rounded-xl shadow-sm border border-amber-200 p-6">
+                    <h3 class="text-lg font-bold text-amber-900 border-b border-amber-200 pb-2 mb-4"><i class="fa-solid fa-star text-amber-500 mr-2"></i>Desafío</h3>
+                    <p class="text-amber-900 mb-4">
+                        Se han utilizado 1600 baldosas de 21 cm de lado cada una para cubrir el piso de la cocina de forma cuadrada de un restaurante. 
+                        ¿Cuántos metros mide el ancho de la cocina?
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-medium text-amber-800">Respuesta:</span>
+                        <input type="number" step="0.1" id="q5" class="w-24 px-3 py-2 border rounded-md text-center" data-answer="8.4">
+                        <span class="text-amber-800">metros.</span>
+                    </div>
+                    <p class="text-xs text-amber-700 mt-2 opacity-75">Pista: Si la cocina es cuadrada, el número total de baldosas forma una cuadrícula de N x N. Calcula el lado en baldosas primero.</p>
+                </section>
+
+                <!-- Submit Area -->
+                <div class="flex flex-col items-center border-t pt-8 pb-12">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <i class="fa-solid fa-check-double mr-2"></i>Revisar Respuestas
+                    </button>
+                    
+                    <div id="results" class="hidden mt-6 text-center w-full max-w-md p-6 bg-white rounded-xl border-2 shadow-sm">
+                        <h4 class="text-2xl font-bold mb-2" id="resultTitle">Resultado</h4>
+                        <p class="text-slate-600 mb-4 text-lg">Has logrado <span id="scoreText" class="font-bold text-blue-600">0/0</span> correctas.</p>
+                        <div class="w-full bg-slate-200 rounded-full h-4 mb-2">
+                            <div class="bg-green-500 h-4 rounded-full transition-all duration-1000" id="scoreBar" style="width: 0%"></div>
+                        </div>
+                        <p id="feedbackText" class="text-sm font-medium mt-4"></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm">
+            <p>Guía de Apoyo - Matemáticas 2° Medio. Creado en base al material "Escuelas Arriba".</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Tab Navigation ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Reset button styles
+            document.getElementById('btn-teoria').className = 'px-4 py-2 rounded-md font-medium transition-colors text-blue-100 hover:text-white hover:bg-blue-500';
+            document.getElementById('btn-practica').className = 'px-4 py-2 rounded-md font-medium transition-colors text-blue-100 hover:text-white hover:bg-blue-500';
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.add('active');
+            // Active button style
+            document.getElementById('btn-' + tabId).className = 'px-4 py-2 rounded-md font-medium transition-colors bg-white text-blue-600 shadow';
+        }
+
+        // --- 2. Interactive Area/Root Grid ---
+        const slider = document.getElementById('sideSlider');
+        const sideValue = document.getElementById('sideValue');
+        const rootInside = document.getElementById('rootInside');
+        const rootResult = document.getElementById('rootResult');
+        const areaCalcText = document.getElementById('areaCalcText');
+        const gridContainer = document.getElementById('squareGrid');
+
+        function updateGrid(n) {
+            sideValue.innerText = n;
+            rootInside.innerText = n * n;
+            rootResult.innerText = n;
+            areaCalcText.innerText = `${n} × ${n} = ${n * n}`;
+            
+            // Re-render Math if needed (for katex)
+            renderMathInElement(document.getElementById('tab-teoria'), {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "\\(", right: "\\)", display: false}
+                ]
+            });
+
+            gridContainer.innerHTML = '';
+            gridContainer.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+            
+            for (let i = 0; i < n * n; i++) {
+                const sq = document.createElement('div');
+                sq.className = 'bg-indigo-500 rounded-sm grid-square';
+                // stagger animation slightly
+                sq.style.animationDelay = `${(i % n) * 0.02}s`;
+                gridContainer.appendChild(sq);
+            }
+        }
+
+        slider.addEventListener('input', (e) => updateGrid(e.target.value));
+
+        // --- 3. Prime Factorization Logic ---
+        function calculateFactorization() {
+            const input = parseInt(document.getElementById('factorInput').value);
+            const resultBox = document.getElementById('factorResult');
+            
+            if (isNaN(input) || input < 2) {
+                resultBox.innerHTML = "<span class='text-red-500'>Por favor, ingresa un número mayor o igual a 2.</span>";
+                return;
+            }
+
+            let n = input;
+            let factors = {};
+            let d = 2;
+
+            while (n > 1) {
+                while (n % d === 0) {
+                    factors[d] = (factors[d] || 0) + 1;
+                    n /= d;
+                }
+                d++;
+                if (d * d > n) {
+                    if (n > 1) factors[n] = (factors[n] || 0) + 1;
+                    break;
+                }
+            }
+
+            // Build output string
+            let parts = [];
+            for (let p in factors) {
+                if (factors[p] > 1) {
+                    parts.push(`${p}^${factors[p]}`);
+                } else {
+                    parts.push(`${p}`);
+                }
+            }
+
+            const mathStr = `$$ ${input} = ${parts.join(' \\cdot ')} $$`;
+            resultBox.innerHTML = mathStr;
+
+            // Render KaTeX
+            renderMathInElement(resultBox, {
+                delimiters: [{left: "$$", right: "$$", display: true}]
+            });
+        }
+
+        // --- 4. Quiz Checking Logic ---
+        function checkAnswers() {
+            const inputs = document.querySelectorAll('#quizForm input[data-answer], #quizForm select[data-answer]');
+            let score = 0;
+            let total = inputs.length;
+
+            inputs.forEach(input => {
+                const correctAnswer = input.getAttribute('data-answer');
+                const userAnswer = input.value.trim().toLowerCase();
+                
+                input.classList.remove('input-correct', 'input-incorrect');
+                
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    input.classList.add('input-correct');
+                } else {
+                    if(userAnswer !== '') input.classList.add('input-incorrect');
+                }
+            });
+
+            // Show Results Panel
+            const resultPanel = document.getElementById('results');
+            const scoreText = document.getElementById('scoreText');
+            const scoreBar = document.getElementById('scoreBar');
+            const feedbackText = document.getElementById('feedbackText');
+            const resultTitle = document.getElementById('resultTitle');
+
+            resultPanel.classList.remove('hidden');
+            scoreText.innerText = `${score}/${total}`;
+            
+            const percentage = (score / total) * 100;
+            scoreBar.style.width = `${percentage}%`;
+
+            if (percentage === 100) {
+                resultTitle.className = "text-2xl font-bold mb-2 text-green-600";
+                resultTitle.innerText = "¡Excelente Trabajo!";
+                scoreBar.className = "bg-green-500 h-4 rounded-full transition-all duration-1000";
+                feedbackText.innerText = "¡Comprendiste perfectamente las raíces cuadradas y la factorización prima!";
+                feedbackText.className = "text-sm font-medium mt-4 text-green-700";
+            } else if (percentage >= 60) {
+                resultTitle.className = "text-2xl font-bold mb-2 text-blue-600";
+                resultTitle.innerText = "¡Buen esfuerzo!";
+                scoreBar.className = "bg-blue-500 h-4 rounded-full transition-all duration-1000";
+                feedbackText.innerText = "Vas por buen camino. Revisa las casillas rojas para corregir tus errores.";
+                feedbackText.className = "text-sm font-medium mt-4 text-blue-700";
+            } else {
+                resultTitle.className = "text-2xl font-bold mb-2 text-amber-600";
+                resultTitle.innerText = "Necesitas repasar";
+                scoreBar.className = "bg-amber-500 h-4 rounded-full transition-all duration-1000";
+                feedbackText.innerText = "Te sugerimos volver a la pestaña 'Aprender' y leer la teoría antes de intentarlo de nuevo.";
+                feedbackText.className = "text-sm font-medium mt-4 text-amber-700";
+            }
+
+            // Scroll to results
+            resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // --- Initialization ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render Math in whole body initially
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "\\[", right: "\\]", display: true},
+                    {left: "\\(", right: "\\)", display: false}
+                ]
+            });
+            // Initialize Grid
+            updateGrid(6);
+        });
+    </script>
+</body>
+</html>
